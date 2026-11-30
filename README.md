@@ -1,6 +1,3 @@
-# Riwaq Al Ufuq Holding
+# Riwaq Al Ufuq Holding L.L.C-FZ
 
-First internal draft of the English-language corporate website. Open `index.html` directly in a browser. No build or dependencies are required.
-
-The site uses the existing gold vector artwork from the Riwaq Studio 03 brand files. Before publication, confirm the registered name, the Arabic wording in the artwork, brand approval, the group structure, external-facing statements and the official domain and contact details. Enable indexing only after publication is approved.
-
+Static corporate profile. Open `index.html` in a browser for a local preview. The page, styles and logo are served from the project root.
