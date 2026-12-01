@@ -1,55 +1,68 @@
 const gallery = document.querySelector('[data-gallery]');
 const controls = gallery.querySelector('.gallery-controls');
-const buttons = Array.from(controls.querySelectorAll('button'));
-const frames = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
-const photos = frames.map(frame => frame.querySelector('.gallery-photo'));
-const privacy = gallery.querySelector('.gallery-privacy');
-const enable = gallery.querySelector('[data-gallery-enable]');
-const hide = gallery.querySelector('[data-gallery-hide]');
-let enabled = false;
+const choices = Array.from(controls.querySelectorAll('.gallery-choice'));
+const frames = choices.map(button => document.getElementById(button.getAttribute('aria-controls')));
+const play = controls.querySelector('[data-gallery-play]');
+const status = gallery.querySelector('[data-gallery-status]');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let activeIndex = 0;
+let playing = !reducedMotion.matches;
+let explicitlyStarted = false;
+let timer;
 
-function selectPhoto(activeIndex) {
-  buttons.forEach((button, index) => {
-    const active = index === activeIndex;
+function selectPhoto(index, announce = false) {
+  activeIndex = index;
+  choices.forEach((button, position) => {
+    const active = position === activeIndex;
     button.setAttribute('aria-pressed', String(active));
-    frames[index].hidden = !active;
+    frames[position].hidden = !active;
   });
-  if (!enabled) return;
-  const photo = photos[activeIndex];
-  if (!photo.hasAttribute('src')) photo.src = photo.dataset.src;
+  if (announce) status.textContent = frames[index].querySelector('figcaption').textContent;
 }
 
-photos.forEach(photo => {
-  photo.addEventListener('load', () => { photo.hidden = !enabled; });
-  photo.addEventListener('error', () => { photo.hidden = true; });
-});
+function schedule() {
+  window.clearTimeout(timer);
+  if (!playing || document.hidden) return;
+  if (!explicitlyStarted && gallery.matches(':hover, :focus-within')) return;
+  timer = window.setTimeout(() => {
+    selectPhoto((activeIndex + 1) % frames.length);
+    schedule();
+  }, 7500);
+}
 
-buttons.forEach((button, index) => {
-  button.addEventListener('click', () => selectPhoto(index));
-});
+function updatePlayback() {
+  play.textContent = playing ? 'Pause slideshow' : 'Play slideshow';
+  schedule();
+}
 
-enable.addEventListener('click', () => {
-  enabled = true;
-  privacy.hidden = true;
-  controls.hidden = false;
-  hide.hidden = false;
-  selectPhoto(0);
-  buttons[0].focus();
-});
-
-hide.addEventListener('click', () => {
-  enabled = false;
-  photos.forEach(photo => {
-    photo.hidden = true;
-    photo.removeAttribute('src');
+choices.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    playing = false;
+    explicitlyStarted = false;
+    selectPhoto(index, true);
+    updatePlayback();
   });
-  controls.hidden = true;
-  hide.hidden = true;
-  privacy.hidden = false;
-  selectPhoto(0);
-  enable.focus();
 });
 
-gallery.classList.add('gallery-ready');
+play.addEventListener('click', () => {
+  playing = !playing;
+  explicitlyStarted = playing;
+  updatePlayback();
+});
+
+gallery.addEventListener('pointerenter', schedule);
+gallery.addEventListener('pointerleave', schedule);
+gallery.addEventListener('focusin', schedule);
+gallery.addEventListener('focusout', () => window.setTimeout(schedule, 0));
+document.addEventListener('visibilitychange', schedule);
+reducedMotion.addEventListener('change', event => {
+  if (!event.matches) return;
+  playing = false;
+  explicitlyStarted = false;
+  updatePlayback();
+});
+
 selectPhoto(0);
-enable.hidden = false;
+controls.hidden = false;
+gallery.classList.add('gallery-ready');
+updatePlayback();

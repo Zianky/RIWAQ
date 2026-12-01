@@ -39,24 +39,19 @@
         <div class="hero-gallery" data-gallery role="region" aria-label="United Arab Emirates photographs">
           <img class="gallery-mark" src="assets/riwaq-gold.svg" alt="" width="688" height="658">
           <figure class="gallery-frame" id="dubai-photo">
-            <img class="gallery-photo" data-src="https://images.unsplash.com/photo-1609087747129-141f6a3dfcb3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82" alt="Dubai skyline and Burj Khalifa at sunset" width="1600" height="1067" referrerpolicy="no-referrer" hidden>
+            <img class="gallery-photo" src="assets/dubai.webp" alt="Dubai skyline and Burj Khalifa at sunset" width="1500" height="1000" fetchpriority="high">
             <figcaption>Dubai</figcaption>
           </figure>
           <figure class="gallery-frame" id="abu-dhabi-photo">
-            <img class="gallery-photo" data-src="https://images.unsplash.com/photo-1664380619432-8751b1694610?auto=format&amp;fit=crop&amp;w=1400&amp;q=82" alt="Marble arches and domes of the Sheikh Zayed Grand Mosque in Abu Dhabi" width="1400" height="933" referrerpolicy="no-referrer" hidden>
+            <img class="gallery-photo" src="assets/abu-dhabi.webp" alt="Marble arches and domes of the Sheikh Zayed Grand Mosque in Abu Dhabi" width="1500" height="1002">
             <figcaption>Abu Dhabi</figcaption>
           </figure>
           <div class="gallery-controls" role="group" aria-label="Choose a photograph" hidden>
-            <button type="button" aria-controls="dubai-photo" aria-pressed="true">Dubai</button>
-            <button type="button" aria-controls="abu-dhabi-photo" aria-pressed="false">Abu Dhabi</button>
+            <button class="gallery-choice" type="button" aria-controls="dubai-photo" aria-pressed="true"><img src="assets/dubai.webp" alt="" width="48" height="36">Dubai</button>
+            <button class="gallery-choice" type="button" aria-controls="abu-dhabi-photo" aria-pressed="false"><img src="assets/abu-dhabi.webp" alt="" width="48" height="36">Abu Dhabi</button>
+            <button class="gallery-play" type="button" data-gallery-play>Pause slideshow</button>
           </div>
-          <div class="gallery-privacy">
-            <p id="gallery-notice">The optional photos load from Unsplash. Loading them shares your IP address and request details with its image service.</p>
-            <button type="button" data-gallery-enable aria-describedby="gallery-notice" hidden>Load UAE photos</button>
-            <a href="cookies.html#external-photos">About external photos</a>
-            <noscript><p>Photo controls require JavaScript.</p></noscript>
-          </div>
-          <button class="gallery-hide" type="button" data-gallery-hide hidden>Hide photos</button>
+          <span class="visually-hidden" data-gallery-status role="status"></span>
         </div>
       </div>
     </section>
@@ -138,7 +133,7 @@
       <p>Riwaq Al Ufuq Holding L.L.C-FZ</p>
       <nav class="footer-legal" aria-label="Legal">
         <a href="privacy.html">Privacy Notice</a>
-        <a href="cookies.html">Cookies &amp; External Media</a>
+        <a href="cookies.html">Cookies &amp; Media</a>
         <a href="legal.html">Website Terms &amp; Disclaimer</a>
       </nav>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
