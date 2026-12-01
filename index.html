@@ -8,6 +8,7 @@
   <meta name="description" content="Corporate profile of Riwaq Al Ufuq Holding L.L.C-FZ, established in Meydan Free Zone, Dubai.">
   <title>Riwaq Al Ufuq Holding L.L.C-FZ</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="gallery.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -19,6 +20,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#profile">Profile</a>
+        <a href="#portfolio">Portfolio</a>
         <a href="#governance">Governance</a>
         <a href="#company">Company details <span aria-hidden="true">↘</span></a>
       </nav>
@@ -32,14 +34,22 @@
           <p class="label hero-label">Dubai, United Arab Emirates</p>
           <h1 id="hero-title">Riwaq Al Ufuq<br><em>Holding</em></h1>
           <p class="hero-summary">A holding company established in Meydan Free Zone, Dubai.</p>
-          <a class="hero-link" href="#profile">Explore the profile <span aria-hidden="true">↓</span></a>
+          <a class="hero-link" href="#portfolio">Explore the portfolio <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <span class="contour contour-outer"></span>
-          <span class="contour contour-middle"></span>
-          <span class="contour contour-inner"></span>
-          <span class="horizon"></span>
-          <img src="assets/riwaq-gold.svg" alt="" width="688" height="658" fetchpriority="high">
+        <div class="hero-gallery" data-gallery role="region" aria-label="United Arab Emirates photographs">
+          <img class="gallery-mark" src="assets/riwaq-gold.svg" alt="" width="688" height="658">
+          <figure class="gallery-frame" id="dubai-photo">
+            <img class="gallery-photo" src="https://images.unsplash.com/photo-1609087747129-141f6a3dfcb3?auto=format&amp;fit=crop&amp;w=1600&amp;q=82" alt="Dubai skyline and Burj Khalifa at sunset" width="1600" height="1067" fetchpriority="high" referrerpolicy="no-referrer">
+            <figcaption>Dubai</figcaption>
+          </figure>
+          <figure class="gallery-frame" id="abu-dhabi-photo">
+            <img class="gallery-photo" src="https://images.unsplash.com/photo-1664380619432-8751b1694610?auto=format&amp;fit=crop&amp;w=1400&amp;q=82" alt="Marble arches and domes of the Sheikh Zayed Grand Mosque in Abu Dhabi" width="1400" height="933" referrerpolicy="no-referrer">
+            <figcaption>Abu Dhabi</figcaption>
+          </figure>
+          <div class="gallery-controls" role="group" aria-label="Choose a photograph" hidden>
+            <button type="button" aria-controls="dubai-photo" aria-pressed="true">Dubai</button>
+            <button type="button" aria-controls="abu-dhabi-photo" aria-pressed="false">Abu Dhabi</button>
+          </div>
         </div>
       </div>
     </section>
@@ -57,6 +67,32 @@
         <div><dt>Jurisdiction</dt><dd>Meydan Free Zone, Dubai</dd></div>
         <div><dt>Licensed activity</dt><dd>Holding companies</dd></div>
       </dl>
+    </section>
+
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="wrap">
+        <h2 id="portfolio-title">Proposed group portfolio</h2>
+        <div class="portfolio-grid">
+          <article class="company-card">
+            <h3>Alba Cove Trading FZCO</h3>
+            <p>Industrial and agricultural commodities</p>
+            <a href="https://albacovetrading.com/" aria-label="Visit the Alba Cove Trading website">Company website <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="company-card">
+            <h3>Eudirok Jewellery LLC</h3>
+            <p>Precious metals and jewellery</p>
+            <a href="https://eudirok.com/" aria-label="Visit the Eudirok Jewellery website">Company website <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="company-card">
+            <h3>NBK Diesel Trading LLC</h3>
+            <p>Energy and fuel trading</p>
+            <a href="https://nbkdiesel.ae/" aria-label="Visit the NBK Diesel Trading website">Company website <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="company-card">
+            <h3>Aequa Holding</h3>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="governance" id="governance" aria-labelledby="governance-title">
