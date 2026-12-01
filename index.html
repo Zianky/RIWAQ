@@ -22,7 +22,8 @@
         <a href="#profile">Profile</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#governance">Governance</a>
-        <a href="#company">Company details <span aria-hidden="true">↘</span></a>
+        <a href="#company">Company details</a>
+        <a href="#contact">Contact <span aria-hidden="true">↘</span></a>
       </nav>
     </div>
   </header>
@@ -46,12 +47,7 @@
             <img class="gallery-photo" src="assets/abu-dhabi.webp" alt="Marble arches and domes of the Sheikh Zayed Grand Mosque in Abu Dhabi" width="1500" height="1002">
             <figcaption>Abu Dhabi</figcaption>
           </figure>
-          <div class="gallery-controls" role="group" aria-label="Choose a photograph" hidden>
-            <button class="gallery-choice" type="button" aria-controls="dubai-photo" aria-pressed="true"><img src="assets/dubai.webp" alt="" width="48" height="36">Dubai</button>
-            <button class="gallery-choice" type="button" aria-controls="abu-dhabi-photo" aria-pressed="false"><img src="assets/abu-dhabi.webp" alt="" width="48" height="36">Abu Dhabi</button>
-            <button class="gallery-play" type="button" data-gallery-play>Pause slideshow</button>
-          </div>
-          <span class="visually-hidden" data-gallery-status role="status"></span>
+          <button class="gallery-play" type="button" data-gallery-play hidden>Pause slideshow</button>
         </div>
       </div>
     </section>
@@ -116,6 +112,21 @@
       </div>
     </section>
 
+    <section class="presence" id="presence" aria-labelledby="presence-title">
+      <div class="wrap presence-layout">
+        <div class="presence-copy">
+          <h2 id="presence-title">Our Dubai presence</h2>
+          <p class="body-copy">Riwaq is registered in Meydan Free Zone. Its registered office is in Nad Al Sheba, Dubai.</p>
+          <a class="text-link" href="#contact">View the registered office address <span aria-hidden="true">↓</span></a>
+        </div>
+        <dl class="presence-facts">
+          <div><dt>Emirate</dt><dd>Dubai</dd></div>
+          <div><dt>Free zone</dt><dd>Meydan</dd></div>
+          <div><dt>District</dt><dd>Nad Al Sheba</dd></div>
+        </dl>
+      </div>
+    </section>
+
     <section class="company wrap section-layout" id="company" aria-labelledby="company-title">
       <div>
         <h2 id="company-title">Company details</h2>
@@ -123,15 +134,38 @@
       <dl class="company-details">
         <div><dt>Legal name</dt><dd>Riwaq Al Ufuq Holding L.L.C-FZ</dd></div>
         <div><dt>Legal form</dt><dd>Limited Liability Company</dd></div>
+        <div><dt>Formation number</dt><dd>2657043</dd></div>
         <div><dt>Jurisdiction</dt><dd>Meydan Free Zone, Dubai, United Arab Emirates</dd></div>
       </dl>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-layout">
+        <div>
+          <h2 id="contact-title">Corporate enquiries</h2>
+          <p class="body-copy">Send correspondence about the holding company to its registered office. For operational or commercial enquiries, use the relevant company's website.</p>
+          <div class="contact-links">
+            <a class="text-link" href="#portfolio">Company websites <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="privacy.html">Privacy enquiries <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="address-panel">
+          <p class="label">Registered office</p>
+          <address>
+            <strong>Riwaq Al Ufuq Holding L.L.C-FZ</strong><br>
+            Meydan Grandstand, 6th Floor, Meydan Road<br>
+            Nad Al Sheba, Dubai, United Arab Emirates
+          </address>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-content">
       <p>Riwaq Al Ufuq Holding L.L.C-FZ</p>
-      <nav class="footer-legal" aria-label="Legal">
+      <nav class="footer-legal" aria-label="Footer">
+        <a href="#contact">Contact</a>
         <a href="privacy.html">Privacy Notice</a>
         <a href="cookies.html">Cookies &amp; Media</a>
         <a href="legal.html">Website Terms &amp; Disclaimer</a>
