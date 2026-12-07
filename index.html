@@ -50,7 +50,12 @@
             <img class="gallery-photo" src="assets/abu-dhabi.webp" alt="Marble arches and domes of the Sheikh Zayed Grand Mosque in Abu Dhabi" width="1500" height="1002">
             <figcaption>Abu Dhabi</figcaption>
           </figure>
-          <button class="gallery-play" type="button" data-gallery-play hidden>Pause slideshow</button>
+          <div class="gallery-controls" data-gallery-controls hidden role="group" aria-label="Slideshow controls">
+            <button type="button" data-gallery-step="-1" aria-label="Previous photo">←</button>
+            <button type="button" data-gallery-play>Pause</button>
+            <button type="button" data-gallery-step="1" aria-label="Next photo">→</button>
+            <span class="gallery-announcement" data-gallery-announcement aria-live="polite"></span>
+          </div>
         </div>
       </div>
     </section>
