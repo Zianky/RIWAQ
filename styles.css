@@ -246,16 +246,27 @@ dd { margin-top: .45rem; font: 400 clamp(1.13rem, 2.25vw, 1.7rem)/1.3 var(--seri
 }
 .company-enquiry span { margin-left: .2rem; }
 .company-enquiry:hover { color: var(--cream); }
-.portfolio-related {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .45rem 1.35rem;
-  margin-top: 1.3rem;
-  padding-block: 1.05rem;
-  border-block: 1px solid #e0c58e42;
+.aequa-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem clamp(1.4rem, 5vw, 4.5rem);
+  align-items: center;
+  margin-top: clamp(1.7rem, 5vw, 3rem);
+  padding: clamp(1.3rem, 4vw, 2.75rem);
+  border: 1px solid #e0c58e55;
+  border-left: 3px solid var(--gold);
+  background: #173229;
 }
-.portfolio-related h3 { font-size: clamp(1.3rem, 2.7vw, 1.75rem); }
+.aequa-profile h3 { margin-top: .65rem; font-size: clamp(1.65rem, 3vw, 2.55rem); }
+.aequa-location { margin-top: .4rem; color: #dce5dc; font-size: .9rem; }
+.aequa-profile > div:last-child > p { color: #dce5dc; }
+.aequa-profile .company-enquiry { margin-top: .85rem; }
+.portfolio-subheading { margin-top: clamp(2rem, 5vw, 3.8rem); }
+.portfolio-subheading + .portfolio-grid { margin-top: 1rem; }
+.portfolio-upcoming { margin-top: clamp(2rem, 5vw, 3.75rem); }
+.upcoming-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
+.upcoming-card { padding: 1.15rem 1.3rem; border: 1px solid #e0c58e55; }
+.upcoming-card h4 { margin: 0 0 .35rem; font: 400 clamp(1.2rem, 2vw, 1.6rem)/1.25 var(--serif); }
 .portfolio-credit { margin-top: .85rem; color: #dce5dc; font-size: .78rem; }
 .portfolio-credit a { margin-left: .25rem; color: var(--gold); text-underline-offset: .22em; }
 .governance { background: var(--sand); border-block: 1px solid var(--rule); }
@@ -340,10 +351,11 @@ h3 { font-size: clamp(1.4rem, 2.9vw, 2.05rem); line-height: 1.15; letter-spacing
   .company h2 { max-width: none; }
   .portfolio-heading { grid-template-columns: minmax(0, 1fr); }
   .portfolio-grid { grid-template-columns: minmax(0, 1fr); }
+  .aequa-profile { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 430px) {
-  .enquiry-links, .governance-grid, .company-details > div { grid-template-columns: minmax(0, 1fr); }
+  .enquiry-links, .governance-grid, .company-details > div, .upcoming-grid { grid-template-columns: minmax(0, 1fr); }
   nav { gap: .4rem .85rem; }
   nav a, .site-footer a { font-size: .82rem; }
   .footer-content { align-items: flex-start; flex-direction: column; justify-content: center; gap: .42rem; padding-block: 1.05rem; }
